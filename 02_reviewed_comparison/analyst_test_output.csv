@@ -1,0 +1,2 @@
+export_id,measure,completed_A,assigned_A,completed_B,assigned_B,rate_A_percent,rate_B_percent,effect_B_minus_A_pp,confidence_percent,interval_low_pp,interval_high_pp,p_value,test,interval_method
+checkout-02,checkout_completion,456,800,508,800,57.00,63.50,6.50,95,1.71,11.29,0.007898,two-sided pooled two-proportion z-test,unpooled normal interval

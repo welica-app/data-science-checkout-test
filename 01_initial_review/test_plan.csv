@@ -1,0 +1,28 @@
+field,value
+service,Refill delivery
+question,Does the simpler checkout increase the share of refill customers who complete checkout?
+group_A,Current checkout
+group_B,Simpler checkout
+eligible_unit,One account at its first eligible refill checkout start in the enrolment window
+assignment,App assigns the account before showing either checkout. Retain its logged group.
+planned_split,Half of eligible accounts in each group
+allowed_share_in_each_group_percent,47 through 53 inclusive
+enrolment_start_utc_inclusive,2026-09-07T00:00:00Z
+enrolment_end_utc_exclusive,2026-09-14T00:00:00Z
+observation_cutoff_utc,2026-09-15T00:00:00Z
+result_row,"One matching checkout row per assigned account, including accounts with no completion."
+match_keys,account_id and checkout_id; variant must also agree with assignment_log.csv
+entry_surface,Page or link from which the account reached the eligible checkout before assignment
+data_gate,"Check the split in the log and each export. Hold and escalate unexpected splits, missing or extra matches, or duplicate IDs before reading outcomes."
+primary_measure,"Checkout completion within 30 minutes of assigned_at_utc, including both endpoints. Blank completion means no recorded completion by the observation cutoff."
+primary_denominator,"All assigned accounts in that group, once per account"
+primary_effect,"Group B completion rate minus group A completion rate, in percentage points"
+smallest_useful_gain_percentage_points,5
+significance_threshold_exclusive,0.05
+statistical_assumptions,One independent result per account. The two-sided test assumes no difference in completion rates. Both groups use the same counting rule.
+guardrail_name,Checkout help contacts
+guardrail_numerator,"Distinct assigned accounts with at least one checkout_help contact from assignment through 24 hours after assignment, including both endpoints"
+guardrail_denominator,"All assigned accounts in group B, once per account. Group A is context."
+guardrail_limit_percent_in_B_inclusive,5
+guardrail_breach_action,Hold the checkout change and refer the decision to the experiment reviewer.
+decision_owner,Experiment reviewer

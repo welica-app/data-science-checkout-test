@@ -1,0 +1,2 @@
+approved_at_utc,reviewer_role,approved_export_id,approved_files,approval_scope,release_decision
+2026-09-15T08:00:00Z,Experiment reviewer,checkout-02,checkout_export_corrected.csv | support_contacts.csv | analyst_test_output.csv,Evidence approved for the checkout comparison after reconciliation with the assignment log,Pending reviewer decision
